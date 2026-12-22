@@ -49,3 +49,5 @@ After an exit is queued, the symbol sits out a 3-bar entry cooldown.
 - Only symbols with a fresh bar in the current batch can trade.
 - A queued order blocks that symbol on the next bar, while its fill is
   still settling.
+
+Validated locally before submission.
