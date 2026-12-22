@@ -59,8 +59,9 @@ function isScale(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 30;
 }
 
-/** Sum of the last n closes (caller guarantees closes.length >= n). */
+/** Sum of the last n closes; 0n if n is not a usable window size. */
 function tailSum(closes: bigint[], n: number): bigint {
+  if (!Number.isInteger(n) || n <= 0 || n > closes.length) return 0n;
   let sum = 0n;
   for (let i = closes.length - n; i < closes.length; i++) sum += closes[i]!;
   return sum;
